@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free Canadian Rent vs Buy Calculator. Compare the true cost of renting vs buying a home in Canada with CMHC insurance, land transfer tax, property tax, and year-by-year break-even analysis.">
+  <meta name="keywords" content="rent vs buy calculator, Canada mortgage calculator, CMHC insurance, land transfer tax, first-time home buyer, housing affordability, property tax, rent or buy Canada">
+  <meta name="author" content="DarnOsint">
+  <title>Canadian Rent vs Buy Calculator 2025 | Free Housing Decision Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Canadian Rent vs Buy Calculator</h1>
+    <p class="subtitle">Compare the true cost of renting vs buying a home in Canada</p>
+  </header>
+
+  <main>
+    <form id="calculator-form" autocomplete="off">
+      <!-- Buying Inputs -->
+      <section class="input-section">
+        <h2>Property &amp; Mortgage</h2>
+        <div class="input-grid">
+          <div class="input-group">
+            <label for="property-price">Property Price ($)</label>
+            <input type="number" id="property-price" value="500000" min="0" step="1000">
+          </div>
+          <div class="input-group">
+            <label for="down-payment">Down Payment ($)</label>
+            <input type="number" id="down-payment" value="50000" min="0" step="1000">
+          </div>
+          <div class="input-group">
+            <label for="mortgage-rate">Mortgage Interest Rate (%)</label>
+            <input type="number" id="mortgage-rate" value="5.5" min="0" max="25" step="0.01">
+          </div>
+          <div class="input-group">
+            <label for="amortization">Amortization Period (years)</label>
+            <input type="number" id="amortization" value="25" min="1" max="30" step="1">
+          </div>
+          <div class="input-group">
+            <label for="property-tax-rate">Property Tax Rate (%/year)</label>
+            <input type="number" id="property-tax-rate" value="1.0" min="0" max="5" step="0.01">
+          </div>
+          <div class="input-group">
+            <label for="maintenance-rate">Maintenance &amp; Repairs (%/year)</label>
+            <input type="number" id="maintenance-rate" value="1.0" min="0" max="5" step="0.1">
+          </div>
+          <div class="input-group">
+            <label for="home-insurance">Home Insurance ($/month)</label>
+            <input type="number" id="home-insurance" value="150" min="0" step="10">
+          </div>
+          <div class="input-group">
+            <label for="home-appreciation">Home Price Appreciation (%/year)</label>
+            <input type="number" id="home-appreciation" value="3.0" min="-10" max="20" step="0.1">
+          </div>
+          <div class="input-group">
+            <label for="closing-costs">Closing Costs — Legal, Inspection ($)</label>
+            <input type="number" id="closing-costs" value="3000" min="0" step="100">
+          </div>
+          <div class="input-group">
+            <label for="province">Province (for Land Transfer Tax)</label>
+            <select id="province">
+              <option value="ON">Ontario</option>
+              <option value="BC">British Columbia</option>
+              <option value="QC">Quebec</option>
+              <option value="AB">Alberta</option>
+              <option value="MB">Manitoba</option>
+              <option value="SK">Saskatchewan</option>
+              <option value="NS">Nova Scotia</option>
+              <option value="NB">New Brunswick</option>
+              <option value="NL">Newfoundland & Labrador</option>
+              <option value="PE">Prince Edward Island</option>
+            </select>
+          </div>
+          <div class="input-group checkbox-group">
+            <label>
+              <input type="checkbox" id="first-time-buyer"> First-Time Home Buyer
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Renting Inputs -->
+      <section class="input-section">
+        <h2>Renting</h2>
+        <div class="input-grid">
+          <div class="input-group">
+            <label for="monthly-rent">Monthly Rent ($)</label>
+            <input type="number" id="monthly-rent" value="2000" min="0" step="50">
+          </div>
+          <div class="input-group">
+            <label for="rent-increase">Annual Rent Increase (%)</label>
+            <input type="number" id="rent-increase" value="2.5" min="0" max="20" step="0.1">
+          </div>
+          <div class="input-group">
+            <label for="renter-insurance">Renter's Insurance ($/month)</label>
+            <input type="number" id="renter-insurance" value="30" min="0" step="5">
+          </div>
+        </div>
+      </section>
+
+      <!-- Investment & Time Horizon -->
+      <section class="input-section">
+        <h2>Investment &amp; Time Horizon</h2>
+        <div class="input-grid">
+          <div class="input-group">
+            <label for="investment-return">Investment Return Rate (%/year)</label>
+            <input type="number" id="investment-return" value="7.0" min="0" max="30" step="0.1">
+          </div>
+          <div class="input-group">
+            <label for="time-horizon">Time Horizon (years)</label>
+            <input type="number" id="time-horizon" value="25" min="1" max="40" step="1">
+          </div>
+        </div>
+      </section>
+
+      <button type="submit" id="calculate-btn">Calculate</button>
+    </form>
+
+    <!-- Results -->
+    <section id="results" class="hidden">
+      <h2>Results</h2>
+
+      <div class="summary-cards">
+        <div class="card buy-card">
+          <h3>Buying</h3>
+          <p class="label">Total Cost of Ownership</p>
+          <p class="value" id="buy-total-cost">—</p>
+          <p class="label">Home Equity (End)</p>
+          <p class="value" id="buy-equity">—</p>
+          <p class="label">Net Wealth (Equity − Costs)</p>
+          <p class="value" id="buy-net-wealth">—</p>
+        </div>
+        <div class="card rent-card">
+          <h3>Renting</h3>
+          <p class="label">Total Rent Paid</p>
+          <p class="value" id="rent-total-cost">—</p>
+          <p class="label">Investment Portfolio (End)</p>
+          <p class="value" id="rent-portfolio">—</p>
+          <p class="label">Net Wealth (Portfolio − Costs)</p>
+          <p class="value" id="rent-net-wealth">—</p>
+        </div>
+      </div>
+
+      <div class="verdict-box">
+        <h3>Verdict</h3>
+        <p id="verdict-text">—</p>
+        <p id="breakeven-text">—</p>
+      </div>
+
+      <h3 class="table-heading">Year-by-Year Comparison</h3>
+      <div class="table-wrapper">
+        <table id="yearly-table">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Mortgage Payment</th>
+              <th>Buyer Monthly Cost</th>
+              <th>Home Value</th>
+              <th>Home Equity</th>
+              <th>Buyer Net Wealth</th>
+              <th>Monthly Rent</th>
+              <th>Renter Monthly Cost</th>
+              <th>Renter Portfolio</th>
+              <th>Renter Net Wealth</th>
+              <th>Advantage</th>
+            </tr>
+          </thead>
+          <tbody id="yearly-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 DarnOsint &middot; MIT License &middot; 100% Free &amp; Open Source</p>
+    <p class="donate-footer">
+      Support this tool &mdash;
+      BTC: <code>bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code> |
+      SOL: <code>DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
